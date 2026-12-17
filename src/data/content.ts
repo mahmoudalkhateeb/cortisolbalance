@@ -423,7 +423,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       { id: 'university-stress', num: '06', label: 'التعامل مع التوتر في الجامعة' },
       { id: 'heart-immune', num: '07', label: 'تأثير الإجهاد على القلب والمناعة' },
       { id: 'podcast', num: '08', label: 'البودكاست: هرمون الكورتيزول' },
-      { id: 'survey', num: '09', label: 'الاستبيان' },
+      { id: 'survey', num: '09', label: 'الاختبار' },
       { id: 'references', num: '10', label: 'المراجع' },
     ],
     intro: {
@@ -1003,11 +1003,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
     },
     survey: {
-      kicker: '09 · الاستبيان',
-      title: 'شاركنا رأيك عبر الاستبيان',
-      body: 'امسح رمز الاستجابة السريعة (QR) أدناه بكاميرا هاتفك للانتقال مباشرةً إلى الاستبيان وتعبئته.',
-      qrAlt: 'رمز الاستجابة السريعة (QR) للانتقال إلى الاستبيان',
-      scanLabel: 'امسح الرمز لفتح الاستبيان',
+      kicker: '09 · الاختبار',
+      title: 'شاركنا رأيك عبر الاختبار',
+      body: 'امسح رمز الاستجابة السريعة (QR) أدناه بكاميرا هاتفك للانتقال مباشرةً إلى الاختبار وتعبئته.',
+      qrAlt: 'رمز الاستجابة السريعة (QR) للانتقال إلى الاختبار',
+      scanLabel: 'امسح الرمز لفتح الاختبار',
       enlargeQr: 'تكبير الرمز',
     },
     references: {
@@ -1067,7 +1067,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       { id: 'university-stress', num: '06', label: 'Dealing with Stress at University' },
       { id: 'heart-immune', num: '07', label: 'Stress, the Heart & Immune System' },
       { id: 'podcast', num: '08', label: 'Podcast: Cortisol & Stress Response' },
-      { id: 'survey', num: '09', label: 'Survey' },
+      { id: 'survey', num: '09', label: 'Test' },
       { id: 'references', num: '10', label: 'References' },
     ],
     intro: {
@@ -1628,11 +1628,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
       },
     },
     survey: {
-      kicker: '09 · Survey',
-      title: 'Complete the Survey',
-      body: 'Scan the QR code below with your phone camera to go directly to the survey and fill it out.',
-      qrAlt: 'QR code linking to the survey',
-      scanLabel: 'Scan to open the survey',
+      kicker: '09 · Test',
+      title: 'Complete the Test',
+      body: 'Scan the QR code below with your phone camera to go directly to the test and complete it.',
+      qrAlt: 'QR code linking to the test',
+      scanLabel: 'Scan to open the test',
       enlargeQr: 'Enlarge code',
     },
     references: {
