@@ -1,0 +1,6 @@
+{
+  "name": "التوتر والصحة — دليل توعوي",
+  "description": "منصة تثقيفية ثنائية اللغة حول التوتر، طرق التعامل معه، أعراضه الجسدية والنفسية، أهمية الدعم النفسي، تأثيره على القلب والمناعة، وهرمون الكورتيزول.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
