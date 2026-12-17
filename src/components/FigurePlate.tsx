@@ -32,8 +32,8 @@ export function FigurePlate({
   const [showTranslation, setShowTranslation] = useState(false);
 
   return (
-    <figure className="mt-10 bg-sheet border border-rule rounded-xl p-4 sm:p-6">
-      <div className="relative bg-paper border border-rule rounded-lg overflow-hidden">
+    <figure className="mt-10 bg-sheet border border-rule rounded-3xl p-4 sm:p-6 card-soft">
+      <div className="relative bg-paper border border-rule/80 rounded-2xl overflow-hidden">
         {failed ? (
           <div className="py-20 px-6 flex flex-col items-center justify-center text-center text-ink-muted gap-2">
             <ImageOff className="w-7 h-7" />
@@ -59,16 +59,16 @@ export function FigurePlate({
         )}
       </div>
 
-      <figcaption className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
         <span className="text-xs sm:text-sm text-ink-muted">{caption}</span>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {lang === 'en' && translation && (
             <button
               type="button"
               aria-expanded={showTranslation}
               onClick={() => setShowTranslation((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 min-h-9 px-3 text-xs font-semibold text-sage hover:text-sage-hover border border-rule rounded-md bg-paper hover:bg-stone-band transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift inline-flex items-center gap-1.5 min-h-9 px-3.5 text-xs font-semibold text-sage border border-sage-border rounded-xl bg-sage-band/70 hover:bg-sage-wash whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>
                 {showTranslation
@@ -87,7 +87,7 @@ export function FigurePlate({
             <button
               type="button"
               onClick={() => onEnlarge({ src, alt, caption })}
-              className="inline-flex items-center gap-1.5 min-h-9 px-3 text-xs font-semibold text-ink-soft hover:text-ink border border-rule rounded-md bg-paper hover:bg-stone-band transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift inline-flex items-center gap-1.5 min-h-9 px-3.5 text-xs font-semibold text-ink-soft hover:text-sage border border-rule hover:border-sage-border rounded-xl bg-paper hover:bg-sage-band/50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
               <span>{ui.enlargeImage}</span>
@@ -97,7 +97,7 @@ export function FigurePlate({
       </figcaption>
 
       {lang === 'en' && translation && showTranslation && (
-        <div className="mt-4 pt-4 border-t border-rule text-sm text-ink-soft">
+        <div className="mt-4 pt-4 border-t border-rule px-1 text-sm text-ink-soft">
           <p className="font-semibold text-ink">{translation.title}</p>
           {translation.subtitle && (
             <p className="text-xs text-ink-muted mt-1">{translation.subtitle}</p>
@@ -164,7 +164,7 @@ export function ImageLightbox({
       aria-modal="true"
       aria-label={image.caption}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-ink/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+      className="fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -176,22 +176,22 @@ export function ImageLightbox({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-paper/15 hover:bg-paper/25 text-paper transition-colors duration-150 shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-paper/15 hover:bg-paper/25 text-paper transition-colors duration-150 shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div
-          className={`rounded-lg overflow-hidden max-h-[82vh] flex items-center justify-center ${
-            image.isQr ? 'bg-white p-6' : 'bg-sheet p-2'
+          className={`rounded-2xl overflow-hidden max-h-[82vh] flex items-center justify-center shadow-2xl ${
+            image.isQr ? 'bg-white p-6' : 'bg-sheet p-2.5'
           }`}
         >
           <img
             src={image.src}
             alt={image.alt}
             referrerPolicy="no-referrer"
-            className={`max-h-[78vh] w-auto object-contain ${
+            className={`max-h-[78vh] w-auto object-contain rounded-xl ${
               image.isQr ? 'qr-crisp max-w-[360px]' : 'max-w-full'
             }`}
           />

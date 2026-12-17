@@ -26,6 +26,7 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
+  const haloRingRef = useRef<SVGCircleElement>(null);
   const outerRingRef = useRef<SVGCircleElement>(null);
   const innerRingRef = useRef<SVGCircleElement>(null);
   const barFillRef = useRef<HTMLDivElement>(null);
@@ -56,17 +57,27 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
       }
     }
 
+    if (haloRingRef.current) {
+      if (sec === 0 && !isDone) {
+        haloRingRef.current.style.transform = '';
+        haloRingRef.current.style.opacity = '';
+      } else {
+        const scaleHalo = reducedMotion ? 1 : 0.74 + level * 0.26;
+        haloRingRef.current.style.transform = `scale(${scaleHalo})`;
+        haloRingRef.current.style.opacity = `${0.2 + level * 0.28}`;
+      }
+    }
     if (outerRingRef.current) {
-      const scaleOuter = reducedMotion ? 1 : 0.72 + level * 0.28;
+      const scaleOuter = reducedMotion ? 1 : 0.7 + level * 0.3;
       outerRingRef.current.style.transform = `scale(${scaleOuter})`;
-      outerRingRef.current.style.opacity = `${0.22 + level * 0.26}`;
+      outerRingRef.current.style.opacity = `${0.24 + level * 0.28}`;
     }
     if (innerRingRef.current) {
-      const scaleInner = reducedMotion ? 1 : 0.66 + level * 0.34;
+      const scaleInner = reducedMotion ? 1 : 0.64 + level * 0.36;
       innerRingRef.current.style.transform = `scale(${scaleInner})`;
     }
     if (barFillRef.current) {
-      barFillRef.current.style.transform = `scaleX(${Math.max(0.02, level)})`;
+      barFillRef.current.style.transform = `scaleX(${Math.max(0.03, level)})`;
     }
   };
 
@@ -132,6 +143,8 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
     Math.floor(elapsedSec / CYCLE_SEC) + 1
   );
   const totalCycles = Math.ceil(totalSec / CYCLE_SEC);
+  const isIdle = !running && elapsedSec === 0;
+  const isExhale = phase === 'exhale';
 
   const phaseText =
     phase === 'inhale'
@@ -180,39 +193,50 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
       : labels.start;
 
   return (
-    <div className="mt-6 bg-sheet border border-rule rounded-lg p-5 sm:p-6">
+    <div className="mt-6 bg-sage-band/75 border border-sage-border rounded-2xl p-5 sm:p-7">
       <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-        <div className="relative w-32 h-32 shrink-0 mx-auto sm:mx-0 flex items-center justify-center">
+        <div className="relative w-36 h-36 shrink-0 mx-auto sm:mx-0 flex items-center justify-center">
           <svg
-            viewBox="0 0 140 140"
+            viewBox="0 0 156 156"
             className="w-full h-full"
             aria-hidden="true"
           >
             <circle
-              cx="70"
-              cy="70"
-              r="64"
+              cx="78"
+              cy="78"
+              r="72"
               fill="none"
-              stroke="#DDD7CB"
-              strokeWidth="1"
+              stroke={isExhale ? '#CFE0E9' : '#CEE1D9'}
+              strokeWidth="1.25"
+              strokeDasharray="3 4"
+            />
+            <circle
+              ref={haloRingRef}
+              cx="78"
+              cy="78"
+              r="68"
+              fill={isExhale ? '#4E7E94' : '#3A7D6C'}
+              className={`breathing-ring will-change-transform transition-colors duration-700 ${
+                isIdle ? 'ambient-breath' : 'opacity-20'
+              }`}
             />
             <circle
               ref={outerRingRef}
-              cx="70"
-              cy="70"
-              r="60"
-              fill="#2E5B57"
-              className="breathing-ring opacity-20 will-change-transform"
+              cx="78"
+              cy="78"
+              r="56"
+              fill={isExhale ? '#4E7E94' : '#3A7D6C'}
+              className="breathing-ring opacity-25 will-change-transform transition-colors duration-700"
             />
             <circle
               ref={innerRingRef}
-              cx="70"
-              cy="70"
-              r="46"
-              fill="#E3ECEA"
-              stroke="#2E5B57"
-              strokeWidth="1.5"
-              className="breathing-ring will-change-transform"
+              cx="78"
+              cy="78"
+              r="42"
+              fill="#FFFFFF"
+              stroke={isExhale ? '#4E7E94' : '#3A7D6C'}
+              strokeWidth="2"
+              className="breathing-ring will-change-transform transition-colors duration-700"
             />
           </svg>
           <div
@@ -244,22 +268,28 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
             </span>
           </div>
 
-          <p className="font-editorial text-2xl text-sage font-bold mt-2 leading-snug">
+          <p
+            className={`font-editorial text-2xl font-bold mt-2 leading-snug transition-colors duration-500 ${
+              isExhale ? 'text-sky-ink' : 'text-sage'
+            }`}
+          >
             {phaseText}
           </p>
 
           <div
             dir="ltr"
             aria-hidden="true"
-            className="mt-3 h-1 w-full bg-stone-band rounded-full overflow-hidden"
+            className="mt-3 h-1.5 w-full bg-sheet/90 rounded-full overflow-hidden border border-sage-border/70"
           >
             <div
               ref={barFillRef}
-              className="h-full w-full bg-sage origin-left scale-x-[0.02] will-change-transform"
+              className={`h-full w-full origin-left scale-x-[0.03] will-change-transform rounded-full transition-colors duration-500 ${
+                isExhale ? 'bg-sky' : 'bg-sage'
+              }`}
             />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted tabular-nums">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-muted tabular-nums">
             <span>
               {labels.remainingLabel}:{' '}
               <strong className="font-semibold text-ink">
@@ -275,11 +305,11 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
             </span>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={handleToggle}
-              className="inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 bg-sage hover:bg-sage-hover text-sheet text-sm font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 bg-sage hover:bg-sage-hover text-sheet text-sm font-semibold rounded-xl shadow-[0_6px_16px_-10px_rgba(58,125,108,0.65)] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {running ? (
                 <Pause className="w-4 h-4 shrink-0" />
@@ -293,7 +323,7 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
               type="button"
               onClick={handleReset}
               disabled={elapsedSec === 0 && !running}
-              className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 border border-rule text-ink-soft hover:text-ink hover:bg-stone-band disabled:opacity-45 disabled:pointer-events-none text-sm rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 bg-sheet border border-sage-border text-ink-soft hover:text-ink hover:border-sage disabled:opacity-45 disabled:pointer-events-none text-sm rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4 shrink-0" />
               <span>{labels.reset}</span>
@@ -302,7 +332,7 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
             <div
               role="group"
               aria-label={labels.durationLabel}
-              className="inline-flex items-center gap-1 p-0.5 bg-stone-band border border-rule rounded-md"
+              className="inline-flex items-center gap-1 p-1 bg-sheet border border-sage-border rounded-xl"
             >
               {DURATION_OPTIONS.map((min) => (
                 <button
@@ -310,9 +340,9 @@ export function BreathingGuide({ labels }: BreathingGuideProps) {
                   type="button"
                   aria-pressed={durationMin === min}
                   onClick={() => handleDurationChange(min)}
-                  className={`min-h-8 px-2.5 text-xs tabular-nums rounded-[4px] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  className={`min-h-8 px-2.5 text-xs tabular-nums rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                     durationMin === min
-                      ? 'bg-sheet text-ink font-semibold border border-rule'
+                      ? 'bg-sage-wash text-sage font-semibold'
                       : 'text-ink-muted hover:text-ink'
                   }`}
                 >

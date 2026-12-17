@@ -147,7 +147,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
     }
 
     return (
-      <div className="bg-sage-deep text-paper border border-sage-deep-rule rounded-xl p-6 sm:p-8">
+      <div className="player-surface text-paper border border-sage-deep-rule rounded-3xl p-6 sm:p-9 shadow-[0_18px_40px_-24px_rgba(35,70,61,0.45)]">
         <audio
           ref={audioRef}
           src={MEDIA.podcast}
@@ -179,10 +179,10 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
           }}
         />
 
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-sage-deep-rule">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-sage-deep-rule/90">
           <div className="min-w-0">
-            <p className="text-xs text-sage-deep-muted">{labels.playerMeta}</p>
-            <h3 className="font-editorial text-2xl sm:text-[1.75rem] font-bold text-paper mt-1.5 leading-snug text-balance">
+            <p className="text-xs text-coral-soft font-semibold">{labels.playerMeta}</p>
+            <h3 className="font-editorial text-2xl sm:text-[1.8rem] font-bold text-paper mt-1.5 leading-snug text-balance">
               {labels.playerTitle}
             </h3>
           </div>
@@ -195,10 +195,10 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
 
         <div className="mt-6" dir="ltr">
           <div className="relative h-7 flex items-center">
-            <div className="absolute inset-x-0 h-1 bg-sage-deep-rule rounded-full overflow-hidden pointer-events-none">
+            <div className="absolute inset-x-0 h-1.5 bg-sage-deep-rule rounded-full overflow-hidden pointer-events-none">
               <div
                 ref={scrubberFillRef}
-                className="h-full w-full bg-paper origin-left scale-x-0 will-change-transform"
+                className="h-full w-full bg-coral-soft origin-left scale-x-0 will-change-transform rounded-full"
               />
             </div>
 
@@ -217,8 +217,8 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
                     x2={x}
                     y1={1}
                     y2={11}
-                    stroke="#A7C0BC"
-                    strokeOpacity="0.65"
+                    stroke="#FBF8F3"
+                    strokeOpacity="0.48"
                     strokeWidth="1.5"
                     vectorEffect="non-scaling-stroke"
                   />
@@ -239,19 +239,19 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
             />
           </div>
 
-          <div className="flex items-center justify-between text-xs text-sage-deep-muted tabular-nums mt-1">
+          <div className="flex items-center justify-between text-xs text-sage-deep-muted tabular-nums mt-1.5">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration)}</span>
           </div>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 sm:gap-3" dir="ltr">
+          <div className="flex items-center gap-2.5 sm:gap-3" dir="ltr">
             <button
               type="button"
               onClick={() => skipBy(-10)}
               aria-label={labels.skipBack}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-sage-deep-rule text-sage-deep-muted hover:text-paper hover:border-sage-deep-muted transition-colors duration-150 cursor-pointer"
+              className="btn-lift inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sage-deep-rule text-sage-deep-muted hover:text-paper hover:bg-sage-deep-rule/50 hover:border-sage-deep-muted/60 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -260,7 +260,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
               type="button"
               onClick={togglePlay}
               aria-label={playing ? labels.pause : labels.play}
-              className="inline-flex items-center justify-center gap-2 min-h-12 px-6 bg-paper text-sage-deep hover:bg-stone-band font-semibold text-sm rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift inline-flex items-center justify-center gap-2 min-h-12 px-6 bg-paper text-sage-deep hover:bg-stone-band font-semibold text-sm rounded-xl shadow-[0_8px_20px_-10px_rgba(0,0,0,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {playing ? (
                 <Pause className="w-5 h-5 shrink-0" />
@@ -274,7 +274,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
               type="button"
               onClick={() => skipBy(10)}
               aria-label={labels.skipForward}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-sage-deep-rule text-sage-deep-muted hover:text-paper hover:border-sage-deep-muted transition-colors duration-150 cursor-pointer"
+              className="btn-lift inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sage-deep-rule text-sage-deep-muted hover:text-paper hover:bg-sage-deep-rule/50 hover:border-sage-deep-muted/60 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
             </button>
@@ -285,7 +285,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
               type="button"
               onClick={handleRateCycle}
               aria-label={`${labels.speed}: ${rate}x`}
-              className="min-h-10 min-w-14 px-3 rounded-md border border-sage-deep-rule text-xs font-semibold tabular-nums text-paper hover:bg-sage-deep-rule/60 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-lift min-h-10 min-w-14 px-3 rounded-xl border border-sage-deep-rule text-xs font-semibold tabular-nums text-paper hover:bg-sage-deep-rule/60 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {rate}×
             </button>
@@ -295,7 +295,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
                 type="button"
                 onClick={toggleMute}
                 aria-label={muted || volume === 0 ? labels.unmute : labels.mute}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-md text-sage-deep-muted hover:text-paper transition-colors duration-150 cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-sage-deep-muted hover:text-paper hover:bg-sage-deep-rule/40 transition-colors duration-150 cursor-pointer"
               >
                 {muted || volume === 0 ? (
                   <VolumeX className="w-4 h-4" />
@@ -304,10 +304,10 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
                 )}
               </button>
               <div className="relative w-24 h-6 flex items-center">
-                <div className="absolute inset-x-0 h-1 bg-sage-deep-rule rounded-full overflow-hidden pointer-events-none">
+                <div className="absolute inset-x-0 h-1.5 bg-sage-deep-rule rounded-full overflow-hidden pointer-events-none">
                   <div
                     ref={volumeFillRef}
-                    className="h-full w-full bg-sage-deep-muted origin-left will-change-transform"
+                    className="h-full w-full bg-sage-deep-muted origin-left will-change-transform rounded-full"
                   />
                 </div>
                 <input
@@ -326,7 +326,7 @@ export const PodcastPlayer = forwardRef<PodcastPlayerHandle, PodcastPlayerProps>
         </div>
 
         {hasError && (
-          <p role="alert" className="mt-4 text-xs text-sand border-t border-sage-deep-rule pt-3">
+          <p role="alert" className="mt-4 text-xs text-coral-soft border-t border-sage-deep-rule pt-3">
             {labels.audioError}
           </p>
         )}
