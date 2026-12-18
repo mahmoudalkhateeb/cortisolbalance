@@ -768,23 +768,39 @@ export function App() {
                     {content.survey.body}
                   </p>
 
-                  {!qrFailed && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightbox({
-                          src: MEDIA.qr,
-                          alt: content.survey.qrAlt,
-                          caption: content.survey.scanLabel,
-                          isQr: true,
-                        })
-                      }
-                      className="btn-lift mt-6 inline-flex items-center gap-2 min-h-10 px-4 py-2 bg-sheet border border-sage-border rounded-xl text-xs font-semibold text-sage hover:bg-sage-wash whitespace-nowrap shrink-0 cursor-pointer"
+                  <p className="mt-5 text-sm font-semibold text-ink max-w-[48ch]">
+                    {content.survey.linkLabel}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <a
+                      href={content.survey.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-lift inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 bg-sage hover:bg-sage-hover text-sheet text-xs sm:text-sm font-semibold rounded-xl shadow-[0_8px_20px_-10px_rgba(58,125,108,0.65)] whitespace-nowrap shrink-0"
                     >
-                      <Maximize2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>{content.survey.enlargeQr}</span>
-                    </button>
-                  )}
+                      <span>{content.survey.linkText}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+
+                    {!qrFailed && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            src: MEDIA.qr,
+                            alt: content.survey.qrAlt,
+                            caption: content.survey.scanLabel,
+                            isQr: true,
+                          })
+                        }
+                        className="btn-lift inline-flex items-center gap-2 min-h-10 px-4 py-2 bg-sheet border border-sage-border rounded-xl text-xs font-semibold text-sage hover:bg-sage-wash whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{content.survey.enlargeQr}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="md:col-span-5 flex flex-col items-center">
