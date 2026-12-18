@@ -265,6 +265,9 @@ export interface SiteContent {
     qrAlt: string;
     scanLabel: string;
     enlargeQr: string;
+    linkLabel: string;
+    linkText: string;
+    linkUrl: string;
   };
   references: {
     kicker: string;
@@ -1004,11 +1007,15 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     survey: {
       kicker: '09 · الاختبار',
-      title: 'شاركنا رأيك عبر الاختبار',
+      title: 'إختبر معلوماتك عبر الاختبار',
       body: 'امسح رمز الاستجابة السريعة (QR) أدناه بكاميرا هاتفك للانتقال مباشرةً إلى الاختبار وتعبئته.',
       qrAlt: 'رمز الاستجابة السريعة (QR) للانتقال إلى الاختبار',
       scanLabel: 'امسح الرمز لفتح الاختبار',
       enlargeQr: 'تكبير الرمز',
+      linkLabel: 'اختبر معلوماتك عبر الرابط التالي:',
+      linkText: 'افتح الاختبار',
+      linkUrl:
+        'https://docs.google.com/forms/d/e/1FAIpQLSeusGs9_QfjASVvUiBNM3qQoCrH1aeyztZciQlYKr0MKThLpA/viewform?usp=header',
     },
     references: {
       kicker: '10 · المصادر',
@@ -1634,6 +1641,10 @@ export const CONTENT: Record<Lang, SiteContent> = {
       qrAlt: 'QR code linking to the test',
       scanLabel: 'Scan to open the test',
       enlargeQr: 'Enlarge code',
+      linkLabel: 'Test your knowledge using the following link:',
+      linkText: 'Open the test',
+      linkUrl:
+        'https://docs.google.com/forms/d/e/1FAIpQLSeusGs9_QfjASVvUiBNM3qQoCrH1aeyztZciQlYKr0MKThLpA/viewform?usp=header',
     },
     references: {
       kicker: '10 · Sources',
